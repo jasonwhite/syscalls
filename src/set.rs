@@ -113,9 +113,7 @@ impl SysnoSet {
 
     /// Clears the set, removing all syscalls.
     pub fn clear(&mut self) {
-        for word in &mut self.data {
-            *word = 0;
-        }
+        self.data.fill(0);
     }
 
     /// Returns the number of syscalls in the set. Although this is an O(1)

@@ -25,9 +25,17 @@ pub mod s390x;
 pub mod sparc;
 #[cfg(any(target_arch = "sparc64", feature = "sparc64"))]
 pub mod sparc64;
+#[cfg(any(
+    all(target_arch = "x86_64", target_pointer_width = "32"),
+    feature = "x32"
+))]
+pub mod x32;
 #[cfg(any(target_arch = "x86", feature = "x86"))]
 pub mod x86;
-#[cfg(any(target_arch = "x86_64", feature = "x86_64"))]
+#[cfg(any(
+    all(target_arch = "x86_64", target_pointer_width = "64"),
+    feature = "x86_64"
+))]
 pub mod x86_64;
 
 #[cfg(target_arch = "aarch64")]
@@ -66,8 +74,11 @@ pub use sparc::*;
 #[cfg(target_arch = "sparc64")]
 pub use sparc64::*;
 
+#[cfg(all(target_arch = "x86_64", target_pointer_width = "32"))]
+pub use x32::*;
+
 #[cfg(target_arch = "x86")]
 pub use x86::*;
 
-#[cfg(target_arch = "x86_64")]
+#[cfg(all(target_arch = "x86_64", target_pointer_width = "64"))]
 pub use x86_64::*;

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+ - Added the x32 architecture (`x86_64-unknown-linux-gnux32`). Syscall numbers
+   include `__X32_SYSCALL_BIT` (`0x40000000`).
+
 ## v0.8.1
 
  - Updated to Linux v6.18, which includes:

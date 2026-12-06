@@ -33,6 +33,11 @@ lazy_static! {
             abi: &[ABI::COMMON, ABI::B64],
         }),
         Source::Table(Table {
+            arch: "x32",
+            path: "arch/x86/entry/syscalls/syscall_64.tbl",
+            abi: &[ABI::X32_COMMON, ABI::X32],
+        }),
+        Source::Table(Table {
             arch: "arm",
             path: "arch/arm/tools/syscall.tbl",
             abi: &[ABI::COMMON],
@@ -118,7 +123,7 @@ pub struct ABI<'a> {
 
 impl<'a> ABI<'a> {
     // Different syscall ABIs have different offsets. This currently only
-    // applies to MIPS and ia64. (Search for `__NR_Linux` in the kernel source
+    // applies to MIPS, ia64, and x32. (Search for `__NR_Linux` in the kernel source
     // to find syscall offsets.)
     pub const COMMON: Self = Self::new("common", 0);
     pub const I386: Self = Self::new("i386", 0);
@@ -130,6 +135,9 @@ impl<'a> ABI<'a> {
     pub const B64: Self = Self::new("64", 0);
     pub const O32: Self = Self::new("o32", 4000);
     pub const N64: Self = Self::new("n64", 5000);
+    // x32 syscall numbers have `__X32_SYSCALL_BIT` set.
+    pub const X32_COMMON: Self = Self::new("common", 0x4000_0000);
+    pub const X32: Self = Self::new("x32", 0x4000_0000);
 
     #[must_use]
     pub const fn new(name: &'a str, offset: u32) -> Self {

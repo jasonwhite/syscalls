@@ -70,6 +70,7 @@ yet stabilized for all architectures][asm_experimental_arch].
 |   `s390x`   |  ✅   |   ✅    |     No ❌     |
 |   `sparc`   |  ✅   |   ❌    |     N/A       |
 |  `sparc64`  |  ✅   |   ❌    |     N/A       |
+|    `x32`    |  ✅   |   ✅    |    Yes ✅     |
 |    `x86`    |  ✅   |   ✅    |    Yes ✅     |
 |  `x86_64`   |  ✅   |   ✅    |    Yes ✅     |
 

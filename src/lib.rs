@@ -257,7 +257,7 @@ mod tests {
         assert_eq!(Sysno::fsopen.name(), "fsopen");
     }
 
-    #[cfg(target_arch = "x86_64")]
+    #[cfg(all(target_arch = "x86_64", target_pointer_width = "64"))]
     #[test]
     fn test_syscallno() {
         assert_eq!(Sysno::from(2), Sysno::open);
@@ -266,10 +266,24 @@ mod tests {
         assert_eq!(Sysno::new(1024), None);
     }
 
+    #[cfg(all(target_arch = "x86_64", target_pointer_width = "32"))]
+    #[test]
+    fn test_syscallno() {
+        assert_eq!(Sysno::from(0x4000_0002), Sysno::open);
+        assert_eq!(Sysno::new(0x4000_0002), Some(Sysno::open));
+        assert_eq!(Sysno::new(2), None);
+        assert_eq!(Sysno::new(0x4000_0000 + 512), Some(Sysno::rt_sigaction));
+        assert_eq!(Sysno::new(0x4000_0000 + 13), None);
+        assert_eq!(Sysno::new(-1i32 as usize), None);
+    }
+
     #[test]
     fn test_first() {
         #[cfg(target_arch = "x86_64")]
         assert_eq!(Sysno::first(), Sysno::read);
+
+        #[cfg(all(target_arch = "x86_64", target_pointer_width = "32"))]
+        assert_eq!(Sysno::first().id(), 0x4000_0000);
 
         #[cfg(target_arch = "x86")]
         assert_eq!(Sysno::first(), Sysno::restart_syscall);

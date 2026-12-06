@@ -18,6 +18,12 @@ jobs:
       - name: Cargo check
         run: cargo check
 
+      # cargo-cross can't run x32 binaries, so just check that it builds.
+      - name: Cargo check (x32)
+        run: |
+          rustup target add x86_64-unknown-linux-gnux32
+          cargo check --all-targets --target x86_64-unknown-linux-gnux32
+
   test:
     name: Test Suite
     runs-on: ubuntu-latest
